@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catalogo Filamenti 3D – Guida ai materiali per stampanti 3D</title>
+  <meta name="description" content="Catalogo dei filamenti per stampanti 3D: PLA, PETG, ABS, ASA, TPU, Nylon, PC e altri. Temperature, resistenza, usi e confronto rapido per scegliere il filamento giusto.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%2322d3ee'/%3E%3C/svg%3E">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="Catalogo Filamenti 3D, torna all'inizio">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="32" height="32"><rect width="32" height="32" rx="8" fill="#4f46e5"/><circle cx="16" cy="16" r="8" fill="none" stroke="#fff" stroke-width="3"/><circle cx="16" cy="16" r="3" fill="#22d3ee"/></svg>
+        </span>
+        <span>
+          <span class="brand-title">Catalogo Filamenti 3D</span>
+          <span class="brand-sub">Guida ai materiali per stampa FDM</span>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="Menu principale">
+        <a href="#catalogo">Catalogo</a>
+        <a href="#confronto">Confronto</a>
+        <a href="#scegli">Quale scelgo?</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap">
+        <p class="eyebrow">PLA · PETG · ABS · ASA · TPU · Nylon · PC e altri</p>
+        <h1>Il filamento giusto per ogni pezzo.</h1>
+        <p class="hero-text">Schede chiare su temperature, resistenza e usi reali dei materiali per stampa 3D. Cerca, confronta e scegli in pochi clic.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#catalogo">Sfoglia il catalogo</a>
+          <a class="btn btn-ghost" href="#scegli">Aiutami a scegliere</a>
+        </div>
+        <ul class="hero-stats" aria-label="Contenuti del catalogo">
+          <li><strong id="stat-materiali">12</strong><span>materiali</span></li>
+          <li><strong>12</strong><span>schede complete</span></li>
+          <li><strong>2–3</strong><span>materiali a confronto</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="catalogo" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Catalogo dei materiali</h2>
+            <p class="section-sub">Clicca una scheda per vedere tutti i dettagli. Usa “Confronta” per mettere i materiali uno accanto all'altro.</p>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13Zm10 16-5.2-5.2"/></svg>
+            <label class="sr-only" for="ricerca">Cerca un materiale o un uso</label>
+            <input id="ricerca" type="search" placeholder="Cerca: PETG, flessibile, esterno, motore..." autocomplete="off">
+            <button id="pulisci-ricerca" class="search-clear" type="button" aria-label="Cancella ricerca" hidden>×</button>
+          </div>
+          <div id="filtri-categoria" class="chips" role="group" aria-label="Filtra per categoria"></div>
+        </div>
+
+        <p id="risultati-conteggio" class="result-count" aria-live="polite"></p>
+        <div id="griglia" class="grid" aria-live="polite"></div>
+        <div id="vuoto" class="empty" hidden>
+          <p>Nessun materiale trovato.</p>
+          <button id="reset-filtri" class="btn btn-ghost" type="button">Azzera ricerca e filtri</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="confronto" class="section section-alt">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Confronto rapido</h2>
+            <p class="section-sub">Scegli da 2 a 3 materiali con il pulsante “Confronta” nelle schede. Qui vedi subito differenze e punti di forza.</p>
+          </div>
+          <button id="svuota-confronto" class="btn btn-ghost btn-sm" type="button" hidden>Svuota confronto</button>
+        </div>
+        <div id="tabella-confronto" class="compare-wrap"></div>
+      </div>
+    </section>
+
+    <section id="scegli" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Quale filamento scelgo?</h2>
+            <p class="section-sub">Dimmi a cosa serve il pezzo: ti propongo i 3 materiali più adatti, in ordine di punteggio.</p>
+          </div>
+        </div>
+
+        <div class="chooser">
+          <form id="form-scelta" class="chooser-form">
+            <fieldset>
+              <legend>Cosa deve fare il pezzo? <span class="muted">(scegli anche più di una cosa)</span></legend>
+              <div id="priorita" class="choice-grid"></div>
+            </fieldset>
+            <div class="chooser-extra">
+              <label class="switch">
+                <input type="checkbox" id="senza-camera">
+                <span>Ho una stampante senza camera chiusa</span>
+              </label>
+            </div>
+            <div class="chooser-actions">
+              <button class="btn btn-primary" type="submit">Trova i filamenti adatti</button>
+              <button class="btn btn-ghost" type="button" id="reset-scelta">Ricomincia</button>
+            </div>
+          </form>
+          <div id="risultato-scelta" class="chooser-result" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p><strong>Catalogo Filamenti 3D</strong> – Progetto per Matthias Dantone, Istituto Tecnico Buonarroti di Trento.</p>
+      <p class="muted">I valori sono tipici e indicativi: ogni produttore pubblica la propria scheda tecnica. Segui sempre le indicazioni del filamento che usi.</p>
+    </div>
+  </footer>
+
+  <div id="compare-bar" class="compare-bar" hidden>
+    <div class="wrap compare-bar-inner">
+      <div id="compare-chips" class="compare-chips"></div>
+      <button id="apri-confronto" class="btn btn-primary btn-sm" type="button">Confronta</button>
+    </div>
+  </div>
+
+  <dialog id="dettaglio" class="modal" aria-labelledby="dettaglio-titolo">
+    <div class="modal-head">
+      <div>
+        <p id="dettaglio-categoria" class="modal-cat"></p>
+        <h2 id="dettaglio-titolo"></h2>
+      </div>
+      <button id="chiudi-dettaglio" class="modal-close" type="button" aria-label="Chiudi scheda">×</button>
+    </div>
+    <div id="dettaglio-corpo" class="modal-body"></div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
